@@ -4,7 +4,9 @@
 > 读完本文你应当能：独立构建并运行演示；改场景/对话/UI/存档；新增角色或 C 模块；按实测 profile 判断性能预算；正确跑测试与验收；避开本仓库已经踩过的坑；在出问题时安全回退。
 > 配套：`AGENTS.md`（硬规则/检查单）、`docs/ARCHITECTURE.md`（实现细节）、`docs/DATA_FORMAT.md`（字段/范围/存档）、`docs/ACCEPTANCE.md`（冻结口径/报告）、`docs/ANDROID.md`（构建/真机）、`docs/RESOURCES.md`（许可/哈希）。
 
-> **当前状态快照（2026-12-17，接手前先看 README 第 1 节与磁盘报告）**：Windows 预构建演示、自检 11/11、Android 主机侧 33/33 验证已完成；**Windows 正式 3 轮 + 30 分钟 soak 尚未跑，当前 `build/tests` CTest 为 9/10（`cse_test_overlay` 3 条断言失败），K90 真机完全未测，独立审查未完成**。正式验收脚本与报告口径见 `docs/ACCEPTANCE.md`；不要把本文的“期望/示例”当作已通过结果。
+> **当前状态快照（2026-12-17，接手前先看根 README 与磁盘报告）**：Windows 预构建演示、自检 11/11、Android 主机侧 33/33 验证已完成；**Windows 正式 3 轮 + 30 分钟 soak 尚未跑，当前 `build/tests` CTest 为 9/10（`cse_test_overlay` 3 条断言失败），K90 真机完全未测，独立审查未完成**。正式验收脚本与报告口径见 `docs/ACCEPTANCE.md`；不要把本文的“期望/示例”当作已通过结果。
+>
+> **⚠️ 项目已放弃（最终状态）**：作者认为本项目是一次失败、性价比极低且多此一举的尝试，已停止 CSE 研究并转向 **Godot**。本文只作为技术存档；除非用户明确要求恢复，**不要依据本文继续开发、优化、验收或打包**。前因后果见根目录 [`README.md`](../README.md)。
 
 ---
 

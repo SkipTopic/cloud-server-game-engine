@@ -345,4 +345,4 @@ Get-FileHash dist\cse-demo-android-arm64-v8a.apk -Algorithm SHA256
 
 - Windows 正式验收：**未完成**——`acceptance_summary.json`、`benchmark_run1..3.json`、`profile.txt`、`soak_30min.json` 均未生成；开发期短测曾达标，但当前 `reports/dev_bench.json` 为受并行负载干扰的 FAIL 记录；不构成通过结论。CTest 当前 9/10（`cse_test_overlay` 待修）。
 - Android：**仅主机侧**构建/打包/静态验证 **33/33 PASS**（APK SHA-256 `ced5502a…cf60` 与报告一致）；K90 真机未连接、未安装、未运行；`device_runtime_tested=false`，触屏/GLES/自检/截图/音频/性能全部待手测。
-- 遗留风险/未完成项：见第 6 节与 `docs/AI_GUIDE.md` 第 14 节；最终交付时按实际结果更新。README 第 1 节与本节为截至 2026-12-17 的当前状态快照。
+- 遗留风险/未完成项：见第 6 节与 `docs/AI_GUIDE.md` 第 14 节；最终交付时按实际结果更新。根 README 的失败复盘、第 8 节与本节为截至 2026-12-17 的当前状态快照（项目现已放弃并按失败作品归档，正式验收不再继续）。
