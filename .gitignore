@@ -124,6 +124,16 @@ build/
 build-*/
 docgen_tmp/
 
+# CSE local toolchains, caches and transient runtime files (deliverables live in dist/ and reports/)
+.tools/
+/saves/
+/screenshots/
+__pycache__/
+*.pyc
+
+# CSE prebuilt Windows demo is a deliberate release artifact (other .exe files stay ignored)
+!dist/windows/cse_demo.exe
+
 # Tools stuff
 tools/rlparser/rlparser.exe
 tools/rlparser/rlparser

@@ -197,6 +197,8 @@ typedef struct {
     HDC hdcmem;             // Memory graphic context handler
     HBITMAP hbitmap;        // GDI bitmap handler
     unsigned int *pixels;   // Pointer to pixel data buffer (BGRA format)
+    void (*softwarePresenter)(void *userData); // CSE fork: optional custom software framebuffer presenter
+    void *softwarePresenterUserData;           // CSE fork: opaque presenter user data
 
     // Xinput data
     HDEVNOTIFY deviceNotify;
@@ -1420,6 +1422,14 @@ void *GetWindowHandle(void)
     return (void *)platform.hwnd;
 }
 
+// CSE fork extension: allow a thin engine to own the CPU framebuffer and presentation
+// while keeping raylib's Win32 window, timing, input and audio backends.
+void SetSoftwareRendererPresenter(void (*present)(void *userData), void *userData)
+{
+    platform.softwarePresenter = present;
+    platform.softwarePresenterUserData = userData;
+}
+
 #ifdef WIN32_HAS_DISPLAY_CONFIG
 typedef struct
 {
@@ -1959,6 +1969,12 @@ void SwapScreenBuffer(void)
     if (!platform.hdc) abort();
 
 #if defined(GRAPHICS_API_OPENGL_SOFTWARE)
+    if (platform.softwarePresenter != NULL)
+    {
+        platform.softwarePresenter(platform.softwarePresenterUserData);
+        return;
+    }
+
     // Update framebuffer
     rlCopyFramebuffer(0, 0, CORE.Window.render.width, CORE.Window.render.height, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8, platform.pixels);
 
@@ -3049,7 +3065,14 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
         } break;
         case WM_PAINT:
         {
-            if (rlGetVersion() == RL_OPENGL_SOFTWARE) // Using software renderer
+            if (platform.softwarePresenter != NULL) // CSE fork: delegate paint to custom presenter
+            {
+                PAINTSTRUCT ps = { 0 };
+                BeginPaint(hwnd, &ps);
+                platform.softwarePresenter(platform.softwarePresenterUserData);
+                EndPaint(hwnd, &ps);
+            }
+            else if (rlGetVersion() == RL_OPENGL_SOFTWARE) // Using software renderer
             {
                 PAINTSTRUCT ps = { 0 };
                 HDC hdc = BeginPaint(hwnd, &ps);

@@ -1,0 +1,270 @@
+{
+  "schema": "cse.android_apk_validation.v1",
+  "timestamp_utc": "2026-12-17T09:22:23Z",
+  "apk": "cse-demo-android-arm64-v8a.apk",
+  "apk_size_bytes": 16401736,
+  "apk_sha256": "ced5502a5ef5cbab943458dac9698003fbbcfe556a65f064d3aedaf23200cf60",
+  "package": "com.cloudocean.cse",
+  "version_name": "0.1.0",
+  "version_code": "1",
+  "min_sdk": 29,
+  "target_sdk": 35,
+  "application_label": "破裂的世界 · CSE",
+  "launchable_activity": "com.cloudocean.cse.NativeLoader",
+  "abis": [
+    "arm64-v8a"
+  ],
+  "permissions": [],
+  "signature_schemes": {
+    "v1": false,
+    "v2": true,
+    "v3": true,
+    "v3.1": false,
+    "v4": false
+  },
+  "signature_verification": {
+    "manifest_sdk_range": {
+      "min_sdk": 29,
+      "max_sdk": 35,
+      "verified": true,
+      "schemes": {
+        "v2": false,
+        "v3": true,
+        "v3.1": false,
+        "v4": false
+      },
+      "note": "Default apksigner range from the manifest; minSdk 29 selects v3 on devices, so apksigner reports v2=false for this range even though a valid v2 block is present."
+    },
+    "extended_sdk_range": {
+      "min_sdk": 24,
+      "max_sdk": 35,
+      "verified": true,
+      "schemes": {
+        "v2": true,
+        "v3": true,
+        "v3.1": false,
+        "v4": false
+      },
+      "note": "Extended range forces apksigner to validate the v2 block that is also embedded in the APK Signing Block."
+    },
+    "signing_block_ids": [
+      "0x7109871a",
+      "0xf05368c0",
+      "0x42726577"
+    ],
+    "v2_block_present": true,
+    "v3_block_present": true
+  },
+  "signer_certificate_sha256": "b626d27fe25323da1d8095cf7b5cf507846ee288ae03ee145283fda7e616bb96",
+  "signer_certificate_sha1": "bc5ff442e556928b02d2d63922a4b21b1c23b13a",
+  "signer_certificate_dn": "CN=CSE Debug, O=CloudOcean, C=CN",
+  "keystore_certificate_sha256": "b626d27fe25323da1d8095cf7b5cf507846ee288ae03ee145283fda7e616bb96",
+  "keystore_sha256": "6871c65f9e601e9faa68e7129cb017de017a8ba2b7078d02465e3027d09e2f3f",
+  "keystore_alias": "androiddebugkey",
+  "signing": "debug key (alias androiddebugkey, PKCS12, locally generated; NOT for Play/release distribution). Signed with APK Signature Scheme v2 + v3 blocks, v1 (JAR) signing disabled.",
+  "native_library": {
+    "apk_path": "lib/arm64-v8a/libmain.so",
+    "sha256": "d7b6cdc8fc1cb44ead7cd22264ee34540223e9b00268490121c70c6d50257f70",
+    "size_bytes": 7080696,
+    "build_input_sha256": "d7b6cdc8fc1cb44ead7cd22264ee34540223e9b00268490121c70c6d50257f70",
+    "build_input_matches_packaged": true,
+    "android_app_source_sha256": "491c24ad71b5e6a60d576a425b1f90094b84b8d446adfa5d61c3bc82c1c73423",
+    "built_utc": "2026-12-17T09:22:23Z",
+    "newest_native_build_input": {
+      "path": "engine/src/cse_demo.c",
+      "mtime_utc": "2026-12-17T09:07:37Z"
+    },
+    "exported_dynamic_symbols": {
+      "ANativeActivity_onCreate": "T",
+      "android_main": "T",
+      "__wrap_fopen": "T"
+    },
+    "needed": [
+      "liblog.so",
+      "libandroid.so",
+      "libEGL.so",
+      "libGLESv2.so",
+      "libOpenSLES.so",
+      "libm.so",
+      "libdl.so",
+      "libc.so"
+    ],
+    "elf": "ELF64 little-endian, ET_DYN, e_machine=AArch64"
+  },
+  "checks": [
+    {
+      "id": "native_library_newer_than_sources",
+      "pass": true,
+      "detail": "libmain.so mtime 2026-12-17T09:22:23Z is not older than newest native build input 'engine/src/cse_demo.c' (2026-12-17T09:07:37Z); cse_app_android.c sha256=491c24ad71b5e6a60d576a425b1f90094b84b8d446adfa5d61c3bc82c1c73423; libmain.so sha256=d7b6cdc8fc1cb44ead7cd22264ee34540223e9b00268490121c70c6d50257f70"
+    },
+    {
+      "id": "aapt2_compile",
+      "pass": true,
+      "detail": "resources compiled"
+    },
+    {
+      "id": "aapt2_link",
+      "pass": true,
+      "detail": "resources + assets linked"
+    },
+    {
+      "id": "javac",
+      "pass": true,
+      "detail": "NativeLoader + generated R compiled"
+    },
+    {
+      "id": "d8_dex",
+      "pass": true,
+      "detail": "classes.dex generated (4 class files)"
+    },
+    {
+      "id": "zipalign_pre_sign",
+      "pass": true,
+      "detail": "4-byte aligned before signing"
+    },
+    {
+      "id": "apksigner_sign",
+      "pass": true,
+      "detail": "signed with debug key (v2 + v3, v1 disabled)"
+    },
+    {
+      "id": "apksigner_verify",
+      "pass": true,
+      "detail": "manifest sdk range 29-35: Verifies; v2=False, v3=True, v3.1=False, v4=False"
+    },
+    {
+      "id": "apksigner_verify_extended_range",
+      "pass": true,
+      "detail": "apksigner verify --min-sdk-version 24 --max-sdk-version 35: Verifies; v2=True, v3=True, v3.1=False, v4=False"
+    },
+    {
+      "id": "signature_schemes_v2_v3",
+      "pass": true,
+      "detail": "APK Signing Block IDs=['0x7109871a', '0xf05368c0', '0x42726577']; v3 verified over manifest range 29-35, v2 verified over legacy range 24-35 (v2 block is retained even though minSdk 29 selects v3 on devices)"
+    },
+    {
+      "id": "signer_matches_keystore",
+      "pass": true,
+      "detail": "APK signer cert SHA-256 b626d27fe25323da1d8095cf7b5cf507846ee288ae03ee145283fda7e616bb96 matches keystore alias androiddebugkey cert SHA-256 b626d27fe25323da1d8095cf7b5cf507846ee288ae03ee145283fda7e616bb96; DN=CN=CSE Debug, O=CloudOcean, C=CN"
+    },
+    {
+      "id": "zipalign_verify",
+      "pass": true,
+      "detail": "zip alignment and 4 KiB native-lib alignment verified"
+    },
+    {
+      "id": "manifest_package",
+      "pass": true,
+      "detail": "package: name='com.cloudocean.cse' versionCode='1' versionName='0.1.0'"
+    },
+    {
+      "id": "manifest_sdk",
+      "pass": true,
+      "detail": "minSdk=29, targetSdk=35"
+    },
+    {
+      "id": "manifest_label",
+      "pass": true,
+      "detail": "破裂的世界 · CSE"
+    },
+    {
+      "id": "launchable_native_activity",
+      "pass": true,
+      "detail": "com.cloudocean.cse.NativeLoader"
+    },
+    {
+      "id": "arm64_only_badging",
+      "pass": true,
+      "detail": "native-code=['arm64-v8a']"
+    },
+    {
+      "id": "gles2_feature",
+      "pass": true,
+      "detail": "GLES 2.0 uses-feature declared required"
+    },
+    {
+      "id": "no_permissions",
+      "pass": true,
+      "detail": "no Android permissions requested (offline, no network/storage access)"
+    },
+    {
+      "id": "manifest_native_lib_name",
+      "pass": true,
+      "detail": "activity meta-data android.app.lib_name='main' matches System.loadLibrary(\"main\") and libmain.so"
+    },
+    {
+      "id": "manifest_extract_native_libs",
+      "pass": true,
+      "detail": "android:extractNativeLibs=true (required for the compressed, page-aligned libmain.so in the APK)"
+    },
+    {
+      "id": "zip_integrity",
+      "pass": true,
+      "detail": "17 entries, CRC check passed"
+    },
+    {
+      "id": "arm64_only_entries",
+      "pass": true,
+      "detail": "native entries=['lib/arm64-v8a/libmain.so']"
+    },
+    {
+      "id": "v1_signing_absent",
+      "pass": true,
+      "detail": "no JAR/v1 signature entries ([]) and apksigner reports v1=false; only the v2/v3 APK Signing Block is used"
+    },
+    {
+      "id": "required_entries",
+      "pass": true,
+      "detail": "14 required entries present"
+    },
+    {
+      "id": "asset_entries_exact",
+      "pass": true,
+      "detail": "12 asset entries exactly match resources/ (no extras, none missing)"
+    },
+    {
+      "id": "asset_bytes_match",
+      "pass": true,
+      "detail": "12 resource files in APK are byte-identical (SHA-256) to workspace resources/"
+    },
+    {
+      "id": "dex_magic",
+      "pass": true,
+      "detail": "DEX magic b'dex\\n039\\x00', version 039, 1656 bytes"
+    },
+    {
+      "id": "packaged_library_matches_build_input",
+      "pass": true,
+      "detail": "APK lib/arm64-v8a/libmain.so sha256=d7b6cdc8fc1cb44ead7cd22264ee34540223e9b00268490121c70c6d50257f70, size=7080696; byte-identical to built libmain.so sha256=d7b6cdc8fc1cb44ead7cd22264ee34540223e9b00268490121c70c6d50257f70"
+    },
+    {
+      "id": "elf_aarch64_shared_object",
+      "pass": true,
+      "detail": "ELF64 little-endian, ET_DYN, e_machine=AArch64 (183), packaged bytes"
+    },
+    {
+      "id": "native_entry_symbols",
+      "pass": true,
+      "detail": "defined dynamic symbols: ANativeActivity_onCreate(T), android_main(T), __wrap_fopen(T)"
+    },
+    {
+      "id": "native_shared_libraries",
+      "pass": true,
+      "detail": "NEEDED=['liblog.so', 'libandroid.so', 'libEGL.so', 'libGLESv2.so', 'libOpenSLES.so', 'libm.so', 'libdl.so', 'libc.so']"
+    },
+    {
+      "id": "native_elf_header",
+      "pass": true,
+      "detail": "llvm-readelf -h: AArch64, DYN (Shared object file)"
+    }
+  ],
+  "passed_checks": 33,
+  "total_checks": 33,
+  "pass": true,
+  "device_runtime_tested": false,
+  "emulator_runtime_tested": false,
+  "k90_physical_device_tested": false,
+  "runtime_validation_status": "HOST_ONLY_NOT_RUN_ON_DEVICE",
+  "physical_device_note": "HOST-SIDE ONLY. No Android phone or emulator was connected or launched. The APK was built, signed and statically validated on this Windows host; it was NOT installed, NOT started, and touch input, in-app self-test/screenshots and frame rate on the Redmi K90 Ultra (K90) physical device remain UNTESTED and must be verified manually.",
+  "physical_device_note_zh": "仅主机侧构建/打包/静态校验。未连接或启动任何 Android 真机或模拟器；Redmi K90 Ultra（K90）真机上的安装、启动、触控、应用内自检/截图与性能均未测试，需人工验证。"
+}

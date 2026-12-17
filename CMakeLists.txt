@@ -50,8 +50,13 @@ if(NOT TARGET uninstall AND PROJECT_IS_TOP_LEVEL)
 endif()
 
 if (${BUILD_EXAMPLES})
-  message(STATUS "Building examples is enabled")
-  add_subdirectory(examples)
+    message(STATUS "Building examples is enabled")
+    add_subdirectory(examples)
+endif()
+
+option(BUILD_CSE_ENGINE "Build the Cloud-Software Engine layer, demo, and tests" OFF)
+if (BUILD_CSE_ENGINE)
+    add_subdirectory(engine)
 endif()
 
 enable_testing()

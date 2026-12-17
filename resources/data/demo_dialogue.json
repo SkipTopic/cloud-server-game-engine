@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "observatory_intro",
+  "start": "intro",
+  "nodes": [
+    {
+      "id": "intro",
+      "speaker": "观测员 · 岚",
+      "text": "欢迎来到裂隙观测台。这里是 CSE 引擎的技术演示：低模、蒙皮、预警区与中文界面都由同一套引擎驱动。\n按空格挥击，或按 E 继续这段引导。",
+      "next": "howto"
+    },
+    {
+      "id": "howto",
+      "speaker": "观测员 · 岚",
+      "text": "试着移动角色、挥击一次，或观察地面的预警区。接下来你想看哪一部分？",
+      "choices": [
+        { "text": "看看引擎做了什么", "next": "engine" },
+        { "text": "回到演示", "next": "end" }
+      ]
+    },
+    {
+      "id": "engine",
+      "speaker": "引擎记录",
+      "text": "Windows 端由自研的 RGB565 + D16 软光栅完成绘制，骨骼蒙皮与绘制合批在 CPU 上运行；手机端复用同一场景数据走 GLES。",
+      "next": "data"
+    },
+    {
+      "id": "data",
+      "speaker": "数据驱动",
+      "text": "角色布置、配色、预警区和这段对话都来自 JSON 资源，不写死在程序里。修改数据文件即可重新编排演示。",
+      "next": "limits"
+    },
+    {
+      "id": "limits",
+      "speaker": "边界说明",
+      "text": "这是引擎技术演示，不是《破裂的世界》的正式关卡、剧情或战斗系统；RPG 规则只保留了可扩展的数据接口。",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "speaker": "观测员 · 岚",
+      "text": "演示到此结束。再次按 E 或点击对话框，可以重新开始这段引导。",
+      "next": null
+    }
+  ]
+}

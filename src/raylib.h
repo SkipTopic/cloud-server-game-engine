@@ -1015,6 +1015,9 @@ RLAPI void SetWindowSize(int width, int height);                  // Set window 
 RLAPI void SetWindowOpacity(float opacity);                       // Set window opacity [0.0f..1.0f]
 RLAPI void SetWindowFocused(void);                                // Set window focused
 RLAPI void *GetWindowHandle(void);                                // Get native window handle
+// Soft-framebuffer presenter hook (CSE fork extension, Win32 software backend only):
+// When registered, raylib delegates software presentation and WM_PAINT redraws to the callback.
+RLAPI void SetSoftwareRendererPresenter(void (*present)(void *userData), void *userData); // Set custom presenter for software backend
 RLAPI int GetScreenWidth(void);                                   // Get current screen width
 RLAPI int GetScreenHeight(void);                                  // Get current screen height
 RLAPI int GetRenderWidth(void);                                   // Get current render width (it considers HiDPI)

@@ -1,0 +1,25 @@
+{
+  "schema": "cse.selftest.v1",
+  "timestamp_utc": "2026-12-17T08:22:58Z",
+  "platform": "Windows x64 · CSE-Soft · Win32/GDI",
+  "duration_ms": 3.484,
+  "passed": 11,
+  "failed": 0,
+  "total": 11,
+  "pass": true,
+  "screenshot": "reports\\dev_selftest.png",
+  "screenshot_message": "截图已保存：reports\\dev_selftest.png",
+  "checks": [
+    {"id": "data_scene", "title": "场景数据", "pass": true, "detail": "12 角色 / 7 道具 / 4 预警区 · JSON 校验通过"},
+    {"id": "data_dialogue", "title": "分支对话数据", "pass": true, "detail": "6 个节点 · 1 个分支点 · 跳转目标校验通过"},
+    {"id": "json_parser", "title": "严格 JSON 解析", "pass": true, "detail": "合法输入通过，尾逗号/重复键/残缺转义均被拒绝"},
+    {"id": "rgb565", "title": "RGB565 色彩通道", "pass": true, "detail": "原色编码、解码与 alpha 混合结果符合预期"},
+    {"id": "raster", "title": "CPU 深度光栅", "pass": true, "detail": "近三角形正确遮挡远三角形（64×64 样例）"},
+    {"id": "font", "title": "中文 TTF 字体", "pass": true, "detail": "5/5 个汉字已栅格化（32 px，宽度 110 px）"},
+    {"id": "overlay", "title": "透明叠层合成", "pass": true, "detail": "中文与圆角面板合成成功（13368 个像素发生混合）"},
+    {"id": "save", "title": "存档往返与校验", "pass": true, "detail": "写入/读回一致；篡改载荷被 CRC32 拒绝"},
+    {"id": "audio", "title": "音频设备与循环", "pass": true, "detail": "音频设备就绪，主题循环正在播放"},
+    {"id": "frame_render", "title": "演示帧与呈现", "pass": true, "detail": "7833 个屏幕三角形 · 输出帧已呈现"},
+    {"id": "platform", "title": "目标平台与 ABI", "pass": true, "detail": "Windows x64 · CSE-Soft · Win32/GDI"}
+  ]
+}
