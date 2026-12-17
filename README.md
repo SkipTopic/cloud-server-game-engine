@@ -1,162 +1,88 @@
-<img align="left" style="width:260px" src="https://github.com/raysan5/raylib/blob/master/logo/raylib_logo_animation.gif" width="288px">
+# 适配云服务器的游戏引擎
 
-**raylib is a simple and easy-to-use library to enjoy videogames programming.**
+**Cloud-Server Game Engine** · [GitHub 仓库](https://github.com/SkipTopic/cloud-server-game-engine) · 非官方 Fork 自 [raysan5/raylib](https://github.com/raysan5/raylib)
 
-raylib is highly inspired by Borland BGI graphics lib and by XNA framework and it's especially well suited for prototyping, tooling, graphical applications, embedded systems and education.
+> 一个面向没有 GPU 的 Windows 云服务器的纯 CPU 软渲染游戏引擎底座。
+> 当前阶段：调研储备与 Fork 初始化，尚未开始游戏工程。
 
-*NOTE for ADVENTURERS: raylib is a programming library to enjoy videogames programming; no fancy interface, no visual helpers, no debug button... just coding in the most pure spartan-programmers way.*
+> **关于名字**：GitHub 仓库 URL 只支持 ASCII 字符，所以仓库 slug 使用 `cloud-server-game-engine`；项目的中文名是「适配云服务器的游戏引擎」。
 
-Ready to learn? Jump to [code examples!](https://www.raylib.com/examples.html)
+## 我想拿它做什么
+
+我想用它来做我的单机离线游戏 **《破裂的世界》**：一款 Q 版低模 3D 动作 RPG，有固定斜俯视的即时动作战斗，以及 P3 式日历、好感度、对话分支等 RPG 系统。
+
+这个项目的第一约束不是画面要多华丽，而是：**它必须能在没有 GPU 的云服务器上流畅运行。** 所以这个仓库不是把 raylib 原样拿来当完整引擎，而是想以 raylib 为起点，做出一层由自己掌控、专门适配云服务器和这款游戏的轻量引擎。
+
+| 方向 | 目标 |
+| --- | --- |
+| 运行环境 | 阿里云 Windows 云电脑，无 GPU，不买也不租 GPU；当前机器 2 核 4 线程，计划升级到 4–6 个物理核、16GB 以上内存 |
+| Windows 性能门槛 | **960×540、战斗场景平均 60 FPS**；同时看最差 1 秒、p95 和慢帧，不能只拿平均值交差 |
+| 画面方案 | Q 版低模 3D、固定斜俯视；优先无光照或烘焙观感、低面数、合批，避免实时逐像素光照、阴影、后处理等吃 CPU 的效果 |
+| 引擎形态 | raylib + rlsw 之上的薄引擎；渲染、输入、音频、中文界面、存档、自检和基准测试都要是自己能改的 |
+| 手机端 | 只支持 REDMI K90 至尊版：Android、仅 arm64-v8a，不交付 32 位，不做 iOS；每周日离线安装 APK，内置自检和可截图的结果页 |
+| 开发方式 | 由 AI 编写代码和实现，我负责方向、验收和试玩 |
+
+## 为什么 Fork 的是 raylib
+
+raylib 是一个 C99 编写、zlib 许可的轻量游戏编程库，自带窗口、输入、音频、模型加载、TTF 字体和 2D/3D 绘制。raylib 6.x 加入了纯 CPU 软件光栅器 [rlsw](https://github.com/raysan5/raylib/blob/master/src/external/rlsw.h) 和实验性的 Win32/GDI 软件窗口后端，让它成为一个值得认真验证的“无 GPU 3D 底座”。
+
+它吸引我的地方：
+
+- 有纯 CPU 的 3D 光栅路径，不依赖显卡驱动；
+- 代码量相对小、依赖少，便于针对低分辨率、低面数、固定镜头做定向优化；
+- 上游维护活跃，Android 也有成熟的 GLES 路径。纯 CPU 光栅主要服务于 Windows 云服务器；手机端正常走 GLES，不要求手机也软件渲染；
+- 它是库而不是“大而全”的引擎：不提供场景编辑器、任务、对话、背包、存档、战斗框架。这是要补的课，但也意味着底层可控。
+
+选择它，不是因为它已经比 Godot 快很多；而是因为**在目前查到的方案里，它最接近“可由我们自己改造的无 GPU 3D 底座”**。它离目标还有多远，见下面的实测。
+
+## 现在走到哪一步
+
+- **GitHub 引擎调研（已完成）**：对比过 Irrlicht、Panda3D、OpenGothic、OpenMW、OpenLara 等，以及一批小型软光栅项目；最终把 **raylib 6.x + rlsw** 作为自研备选底座。没有发现可以直接托付的现成完整引擎。
+- **raylib 6.0 + rlsw 原型（已完成，仅用于方向验证）**：在当前 2 核 4 线程、无 GPU 的云电脑上，做了 12 个 Q 版角色、场景物、粒子、地面预警区和中文 HUD 的同量级合成场景（3 秒预热、12 秒采样）：
+
+| 原型场景 | 平均 FPS | 说明 |
+| --- | ---: | --- |
+| 640×360，无 UI | 约 94.8 | 降低球体/胶囊分段后 |
+| 960×540，无 UI | 约 50.9 | 降低球体/胶囊分段后 |
+| 960×540，战斗 HUD | 约 48.1 | 降低球体/胶囊分段后，**仍低于 60** |
+| 960×540，战斗 HUD | 约 32–33 | 默认高分段，未优化 |
+
+这些数字来自一台还跑着后台任务的 2 核机器，用的是合成原型而不是成品，只能说明方向有没有价值，不能当成最终性能承诺。结论是：**rlsw 有继续优化的空间，但离 960×540 平均 60 FPS 的目标还差一截。**
+
+- **本 Fork（已完成初始准备）**：Fork 自上游 `master`（创建时对应提交 `13c0b0b0`，2026-12-16），保留完整 Git 历史。**目前只改写了这份 README，引擎源码没有任何修改。**
+- **Godot 没有被淘汰**：升级 CPU/内存之后，会先用同一套基准复测 Godot；只有 Godot 仍达不到门槛，才启动本仓库的薄引擎烟测。本仓库是目前最具体的自研备选，不是“已经决定全面自研”或“已经放弃 Godot”。
+
+## 下一步计划
+
+1. **先升级、再复测**：把云电脑升级到 4–6 个物理核、16GB 以上内存，在正常负载下重新跑 Godot 和 raylib 的基准，记录多轮中位数、最差 1 秒和 p95。
+2. **决定是否启用本仓库**：如果 Godot 在 960×540 战斗场景能稳定达标，仍优先用 Godot 做游戏；如果仍不达标，就在这里做约 1–2 周的薄引擎烟测。
+3. **烟测重点回答这些问题**：
+   - 渲染：SIMD、RGB565/D16 帧缓冲、减面、合并网格与合批、半透明覆盖（overdraw）还能压出多少性能；
+   - 玩法必需：CPU 蒙皮骨骼动画、Q 版角色、粒子、地面预警区、固定斜俯视镜头、中文 TTF 字体、960×540 战斗与对话 UI；
+   - 稳定性：Win32/GDI 窗口的显示与截图方向、连续运行 30 分钟是否掉帧、内存是否稳定；
+   - 平台：先在 Windows 云电脑上实机验收；Android 只做 arm64-v8a，构建链路和离线 APK 自检稍后验证。
+4. **只有实测达标才正式定案、开工做游戏**；在那之前不改动游戏工程，也不把“还在研究”说成“已经能跑”。
+
+## 边界
+
+- 不买 GPU、不租 GPU；既不把“没有 GPU”当借口，也不假装软件渲染没有代价。
+- 不再回到 Xash3D 路线，也不到处换引擎；先按上面的顺序验证，不行再评估。
+- 不做 32 位 Android，不做 iOS，不承诺没有实测过的手机性能。
+- 不把速度慢的原型、未验证的截图或未完成的功能包装成可用成果。
+
+## 上游、许可与致谢
+
+- 本仓库是 [raylib](https://github.com/raysan5/raylib) 的非官方 Fork，与 raylib 作者及官方无关。原版 README 完整保留在 [README_UPSTREAM.md](README_UPSTREAM.md)；原始代码和文档的版权归 Ramon Santamaria（@raysan5）及 raylib 贡献者所有。
+- 上游使用 zlib 许可，完整文本见 [LICENSE](LICENSE)；`rlsw` 等内置第三方组件仍按各自许可分发。本仓库保留原有许可与版权声明。
+- 本地仓库的 `origin` 指向我自己的 Fork，`upstream` 指向 raylib 上游。后续同步上游可使用：
+
+  ```bash
+  git fetch upstream
+  git merge upstream/master
+  ```
+
+- 当前对上游的改动只有文档：根目录 `README.md` 是这份项目说明，原版改存为 `README_UPSTREAM.md`。引擎源码未动；后续每项代码改动都会在提交记录中注明。
 
 ---
 
-<br>
-
-[![GitHub Releases Downloads](https://img.shields.io/github/downloads/raysan5/raylib/total)](https://github.com/raysan5/raylib/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/raysan5/raylib?style=flat&label=stars)](https://github.com/raysan5/raylib/stargazers)
-[![GitHub commits since tagged version](https://img.shields.io/github/commits-since/raysan5/raylib/6.2)](https://github.com/raysan5/raylib/commits/master)
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/raysan5?label=sponsors)](https://github.com/sponsors/raysan5)
-[![License](https://img.shields.io/badge/license-zlib%2Flibpng-blue.svg)](LICENSE)
-
-[![Discord Members](https://img.shields.io/discord/426912293134270465.svg?label=Discord&logo=discord)](https://discord.gg/raylib)
-[![Reddit Static Badge](https://img.shields.io/badge/-r%2Fraylib-red?style=flat&logo=reddit&label=reddit)](https://www.reddit.com/r/raylib/)
-[![Youtube Static Badge](https://img.shields.io/badge/YouTube-raylib-red?style=flat&logo=youtube&logoColor=red)](https://www.youtube.com/c/raylib)
-[![Twitch Status](https://img.shields.io/twitch/status/raysan5?style=flat&label=Twitch&logo=twitch)](https://www.twitch.tv/raysan5)
-
-[![Build Windows](https://github.com/raysan5/raylib/actions/workflows/build_windows.yml/badge.svg)](https://github.com/raysan5/raylib/actions/workflows/build_windows.yml)
-[![Build Linux](https://github.com/raysan5/raylib/actions/workflows/build_linux.yml/badge.svg)](https://github.com/raysan5/raylib/actions/workflows/build_linux.yml)
-[![Build macOS](https://github.com/raysan5/raylib/actions/workflows/build_macos.yml/badge.svg)](https://github.com/raysan5/raylib/actions/workflows/build_macos.yml)
-[![Build WebAssembly](https://github.com/raysan5/raylib/actions/workflows/build_webassembly.yml/badge.svg)](https://github.com/raysan5/raylib/actions/workflows/build_webassembly.yml)
-
-[![Build CMake](https://github.com/raysan5/raylib/actions/workflows/build_cmake.yml/badge.svg)](https://github.com/raysan5/raylib/actions/workflows/build_cmake.yml)
-[![Build examples Windows](https://github.com/raysan5/raylib/actions/workflows/build_examples_windows.yml/badge.svg)](https://github.com/raysan5/raylib/actions/workflows/build_examples_windows.yml)
-[![Build examples Linux](https://github.com/raysan5/raylib/actions/workflows/build_examples_linux.yml/badge.svg)](https://github.com/raysan5/raylib/actions/workflows/build_examples_linux.yml)
-
-features
---------
-  - **NO external dependencies**, all required libraries are [included in raylib](https://github.com/raysan5/raylib/tree/master/src/external)
-  - Multiple platforms supported: **Windows, Linux, MacOS, RPI, Android, HTML5... and more!**
-  - Written in plain C code (C99) using PascalCase/camelCase notation
-  - Hardware accelerated with OpenGL: **1.1, 2.1, 3.3, 4.3, ES 2.0, ES 3.0**
-  - **Unique OpenGL abstraction layer** (usable as standalone module): [rlgl](https://github.com/raysan5/raylib/blob/master/src/rlgl.h)
-  - **Software Renderer** backend (no OpenGL required!): [rlsw](https://github.com/raysan5/raylib/blob/master/src/external/rlsw.h)
-  - Multiple **Texture** formats supported, including **compressed formats** (DXT, ETC, ASTC)
-  - Multiple **Fonts** formats supported (TTF, OTF, FNT, BDF, sprite fonts)
-  - **Full 3D support**, including 3D Shapes, Models, Billboards, Heightmaps and more!
-  - Flexible Materials system, supporting classic maps and **PBR maps**
-  - **Animated 3D models** supported (skeletal bones animation, GPU-skinning) (IQM, M3D, glTF)
-  - Shaders support, including model shaders and **postprocessing** shaders
-  - **Powerful math module** for Vector, Matrix and Quaternion operations: [raymath](https://github.com/raysan5/raylib/blob/master/src/raymath.h)
-  - Audio loading and playing with streaming support (WAV, QOA, OGG, MP3, FLAC, XM, MOD)
-  - **VR stereo rendering** support with configurable HMD device parameters
-  - Huge examples collection with [+220 code examples](https://github.com/raysan5/raylib/tree/master/examples)!
-  - Bindings to [+70 programming languages](https://github.com/raysan5/raylib/blob/master/BINDINGS.md)!
-  - **Free and open source**
-
-limitations
------------
-
-raylib presents some limitations by design for code simplicity. Some forks, alternatives, and samples are available to overcome most of them but it's up to the users to modify the library for their specific needs.
-
-  - Single window with single OpenGL context by default, no multi-window support
-  - Window resize and move stops the rendering loop on platforms supporting a window
-  - `RenderTextures` are flipped vertically, as provided by OpenGL, it's up to the user to draw them flipped to the screen
-  - Font rasterization has lower quality than alternatives like `Freetype2`, `HarfBuzz` or `Slug`
-  - Text drawing does not support RTL, ligatures or emojis
-
-basic example
---------------
-This is a basic raylib example, it creates a window and draws the text `"Congrats! You created your first window!"` in the middle of the screen. Check this example [running live on web here](https://www.raylib.com/examples/core/loader.html?name=core_basic_window).
-```c
-#include "raylib.h"
-
-int main(void)
-{
-    InitWindow(800, 450, "raylib example - basic window");
-
-    while (!WindowShouldClose())
-    {
-        BeginDrawing();
-            ClearBackground(RAYWHITE);
-            DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
-        EndDrawing();
-    }
-
-    CloseWindow();
-
-    return 0;
-}
-```
-
-build and installation
-----------------------
-
-raylib binary releases for Windows, Linux, macOS, Android and HTML5 are available at the [Github Releases page](https://github.com/raysan5/raylib/releases).
-
-raylib is also available via multiple package managers on multiple OS distributions.
-
-#### Installing and building raylib on multiple platforms
-
-[raylib Wiki](https://github.com/raysan5/raylib/wiki#development-platforms) contains detailed instructions on building and usage on multiple platforms.
-
- - [Working on Windows](https://github.com/raysan5/raylib/wiki/Working-on-Windows)
- - [Working on macOS](https://github.com/raysan5/raylib/wiki/Working-on-macOS)
- - [Working on GNU Linux](https://github.com/raysan5/raylib/wiki/Working-on-GNU-Linux)
- - [Working on Chrome OS](https://github.com/raysan5/raylib/wiki/Working-on-Chrome-OS)
- - [Working on FreeBSD](https://github.com/raysan5/raylib/wiki/Working-on-FreeBSD)
- - [Working on Raspberry Pi](https://github.com/raysan5/raylib/wiki/Working-on-Raspberry-Pi)
- - [Working for Android](https://github.com/raysan5/raylib/wiki/Working-for-Android)
- - [Working for Web (HTML5)](https://github.com/raysan5/raylib/wiki/Working-for-Web-(HTML5))
- - [Working anywhere with CMake](https://github.com/raysan5/raylib/wiki/Working-with-CMake)
-
-*Note that the Wiki is open to edits, if you find some issues while building raylib for your target platform, feel free to edit the Wiki or open an issue related to it.*
-
-#### Setup raylib with multiple IDEs
-
-raylib has been developed on Windows platform using [Notepad++](https://notepad-plus-plus.org/) and [MinGW GCC](https://www.mingw-w64.org/) compiler but it can be used with other IDEs on multiple platforms.
-
-[Projects directory](https://github.com/raysan5/raylib/tree/master/projects) contains several ready-to-use **project templates** to build raylib and code examples with multiple IDEs.
-
-*Note that there are lots of IDEs supported, some of the provided templates could require some review, so please, if you find some issue with a template or you think they could be improved, feel free to send a PR or open a related issue.*
-
-learning and docs
-------------------
-
-raylib is designed to be learned using [the examples](https://github.com/raysan5/raylib/tree/master/examples) as the main reference. There is no standard API documentation but there is a [**cheatsheet**](https://www.raylib.com/cheatsheet/cheatsheet.html) containing all the functions available in the library with a short description of each one; input parameters and result value names should be intuitive enough to understand how each function works.
-
-Some additional documentation about raylib design can be found in [raylib GitHub Wiki](https://github.com/raysan5/raylib/wiki). Here are the relevant links:
-
- - [raylib cheatsheet](https://www.raylib.com/cheatsheet/cheatsheet.html)
- - [raylib architecture](https://github.com/raysan5/raylib/wiki/raylib-architecture)
- - [raylib library design](https://github.com/raysan5/raylib/wiki)
- - [raylib examples collection](https://github.com/raysan5/raylib/tree/master/examples)
- - [raylib games collection](https://github.com/raysan5/raylib-games)
-
-
-contact and networks
----------------------
-
-raylib is present in several networks and raylib community is growing everyday. If you are using raylib and enjoying it, feel free to join us in any of these networks. The most active network is our [Discord server](https://discord.gg/raylib)! :)
-
- - Webpage: [https://www.raylib.com](https://www.raylib.com)
- - Discord: [https://discord.gg/raylib](https://discord.gg/raylib)
- - X: [https://x.com/raysan5](https://x.com/raysan5)
- - BlueSky: [https://bsky.app/profile/raysan5](https://bsky.app/profile/raysan5.bsky.social)
- - Twitch:  [https://www.twitch.tv/raysan5](https://www.twitch.tv/raysan5)
- - Reddit:  [https://www.reddit.com/r/raylib](https://www.reddit.com/r/raylib)
- - Patreon: [https://www.patreon.com/raylib](https://www.patreon.com/raylib)
- - YouTube: [https://www.youtube.com/channel/raylib](https://www.youtube.com/c/raylib)
-
-contributors
-------------
-
-<a href="https://github.com/raysan5/raylib/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=raysan5/raylib&max=800&columns=24&anon=0" />
-</a>
-
-license
--------
-
-raylib is licensed under an unmodified zlib/libpng license, which is an OSI-certified, BSD-like license that allows static linking with closed source software. Check [LICENSE](LICENSE) for further details.
-
-raylib uses internally some libraries for window/graphics/inputs management and also to support different file formats loading, all those libraries are embedded with and are available in [src/external](https://github.com/raysan5/raylib/tree/master/src/external) directory. Check [raylib dependencies LICENSES](https://github.com/raysan5/raylib/wiki/raylib-dependencies) on [raylib Wiki](https://github.com/raysan5/raylib/wiki) for details.
+*最后更新：2026-12-17*
